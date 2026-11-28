@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Магазин ТСР — технические средства реабилитации инвалидов, Иваново · Рыбинск · Ярославль</title>
+<meta name="description" content="Магазин технических средств для реабилитации инвалидов: Иваново, Рыбинск, Ярославль. Коляски, ходунки, трости, средства гигиены для взрослых. Помощь по ИПРА и электронному сертификату.">
+<style>
+  :root{
+    --ink:#0f2f3a;
+    --ink-soft:#46606b;
+    --accent:#0e8d8d;
+    --accent-d:#0a6363;
+    --accent-l:#e3f4f2;
+    --bg:#f5f9f9;
+    --card:#ffffff;
+    --line:#d8e6e6;
+    --warm:#eef4f0;
+    --shadow:0 6px 22px rgba(15,47,58,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  a{color:var(--accent-d)}
+
+  /* ---------- Header ---------- */
+  header{background:linear-gradient(140deg,#063c3c 0%,#0a6363 45%,#0e8d8d 100%);color:#fff;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 65%)}
+  header .wrap{position:relative;z-index:1}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.13em;text-transform:uppercase;opacity:.9;margin-top:2px}
+  .kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:#7fe0c9}
+  h1{font-size:clamp(24px,4.4vw,40px);line-height:1.12;margin:12px 0 10px;font-weight:800;letter-spacing:-.01em}
+  header p.lead{font-size:clamp(15px,2vw,18px);opacity:.95;max-width:64ch}
+  .hood{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none;transition:.15s}
+  .btn-phone{background:#fff;color:var(--accent-d);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+  .btn-route{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45)}
+  .btn:hover{transform:translateY(-2px)}
+  .hdr-meta{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14.5px;opacity:.97}
+  .hdr-meta span{display:inline-flex;align-items:center;gap:7px}
+  .hl{font-weight:700}
+
+  /* ---------- Sections ---------- */
+  main{padding:16px 0 8px}
+  .section{padding:40px 0;scroll-margin-top:10px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-num{font-size:14px;font-weight:800;color:var(--accent);letter-spacing:.06em}
+  h2{font-size:clamp(21px,3vw,28px);font-weight:800;letter-spacing:-.01em}
+  .sub{color:var(--ink-soft);margin:6px 0 22px;max-width:72ch}
+  .lead-none h2{}
+
+  /* ---------- Cards ---------- */
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);transition:.18s}
+  .card:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .cat-list{list-style:none;margin-top:9px}
+  .cat-list li{display:flex;gap:9px;align-items:baseline;color:var(--ink-soft);font-size:14.5px;padding:3px 0}
+  .cat-list li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent);transform:translateY(-2px)}
+
+  /* ---------- Info ---------- */
+  .info-block{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;background:var(--warm);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .info-item strong{display:flex;align-items:center;gap:8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-d);margin-bottom:6px}
+  .info-item{font-size:15px;color:var(--ink-soft)}
+  .info-item b{color:var(--ink)}
+  .phone-big{display:inline-block;font-size:18px;font-weight:800;color:var(--accent-d);text-decoration:none;margin-top:2px}
+
+  /* ---------- Steps ---------- */
+  .steps{display:grid;gap:14px}
+  .step{display:flex;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+  .step-n{flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+  .step h3{font-size:17px;margin-bottom:4px}
+  .step p{color:var(--ink-soft);font-size:15px}
+  .step small{display:block;margin-top:6px;color:var(--accent-d);font-weight:600;font-size:13.5px}
+
+  .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:28px}
+  .way{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
+  .way h3{font-size:17px;margin-bottom:8px;display:flex;align-items:center;gap:9px}
+  .way p,.way li{color:var(--ink-soft);font-size:15px}
+  .way ul{list-style:none;margin-top:8px}
+  .way ul li{padding:3px 0 3px 22px;position:relative}
+  .way ul li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+  /* ---------- How to ---------- */
+  .howto{background:linear-gradient(180deg,#eef7f6,#e9f3f0);border:1px solid var(--line);border-radius:18px;padding:26px 28px}
+  .howto ol{margin:14px 0 0 0;list-style:none;counter-reset:h}
+  .howto ol li{counter-increment:h;position:relative;padding:12px 0 12px 44px;border-bottom:1px dashed var(--line);font-size:15.5px;color:var(--ink)}
+  .howto ol li:last-child{border-bottom:none}
+  .howto ol li::before{content:counter(h);position:absolute;left:0;top:11px;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--accent);color:var(--accent-d);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .howto li b{color:var(--accent-d)}
+  .howto .h-title{font-weight:800}
+
+  .note{display:flex;gap:12px;align-items:flex-start;background:var(--accent-l);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;color:var(--ink);font-size:15px}
+  .note::before{content:"ℹ";flex:none;font-weight:800;color:var(--accent-d)}
+
+  /* ---------- Cities ---------- */
+  .cities{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .city-tab{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;padding:7px 16px;border-radius:20px;font-weight:700;font-size:14px;cursor:pointer;transition:.15s}
+  .city-tab:hover{background:rgba(255,255,255,.26)}
+  .city-tab.active{background:#fff;color:var(--accent-d)}
+  .city-panel{display:none}
+  .city-panel.active{display:block}
+  .cities-grey{justify-content:flex-start;margin:0 0 18px}
+  .city-tab2{background:var(--card);border:1px solid var(--line);color:var(--ink-soft);padding:9px 20px;border-radius:24px;font-weight:700;font-size:14.5px;cursor:pointer;transition:.15s;box-shadow:var(--shadow)}
+  .city-tab2:hover{border-color:var(--accent);color:var(--accent-d)}
+  .city-tab2.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .city2-panel{display:none}
+  .city2-panel.active{display:grid}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:#cfe4e5;padding:30px 0;margin-top:24px;font-size:14.5px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between}
+  footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+  footer .f-brand{font-weight:800;font-size:16px;color:#fff}
+
+  @media (max-width:560px){
+    .step{flex-direction:column;gap:10px}
+    .howto{padding:20px 16px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="kicker">Иваново · Рыбинск · Ярославль — технические средства реабилитации</span>
+    <h1>Магазин ТСР для инвалидов</h1>
+    <p class="lead">Коляски, ходунки, трости и средства гигиены для взрослых. Помогаем подобрать технические средства реабилитации по ИПРА, направлению СФР и электронному сертификату.</p>
+
+    <div class="cities" role="tablist" aria-label="Выберите город">
+      <button class="city-tab active" role="tab" data-city="ivanovo">Иваново</button>
+      <button class="city-tab" role="tab" data-city="rybinsk">Рыбинск</button>
+      <button class="city-tab" role="tab" data-city="yaroslavl">Ярославль</button>
+    </div>
+
+    <div class="city-panel active" data-citypanel="ivanovo">
+      <div class="hood">
+        <a class="btn btn-phone" href="tel:+79966972238">Позвонить: +7 (996) 697-22-38</a>
+        <a class="btn btn-route" href="https://yandex.ru/maps/?text=Иваново%2C%20улица%20Варенцовой%2012" target="_blank" rel="noopener">Построить маршрут</a>
+      </div>
+      <div class="hdr-meta">
+        <span>📍 Адрес: <span class="hl">Иваново, ул. Варенцовой, 12, каб. 105</span> · 1 этаж · 153000</span>
+        <span>🕘 Режим: <span class="hl">Вт–Сб, 10:00–16:00</span></span>
+      </div>
+    </div>
+
+    <div class="city-panel" data-citypanel="rybinsk">
+      <div class="hood">
+        <a class="btn btn-phone" href="tel:+79992339622">Позвонить: +7 (999) 233-96-22</a>
+        <a class="btn btn-route" href="https://yandex.ru/maps/?text=Рыбинск%2C%20Крестовая%20улица%2070" target="_blank" rel="noopener">Построить маршрут</a>
+      </div>
+      <div class="hdr-meta">
+        <span>📍 Адрес: <span class="hl">Рыбинск, Крестовая ул., 70</span> · 1 этаж</span>
+        <span>🕘 Режим: <span class="hl">Среда, 10:00–16:00</span></span>
+      </div>
+    </div>
+
+    <div class="city-panel" data-citypanel="yaroslavl">
+      <div class="hood">
+        <a class="btn btn-phone" href="tel:+79992339622">Позвонить: +7 (999) 233-96-22</a>
+        <a class="btn btn-route" href="https://yandex.ru/maps/?text=Ярославль%2C%20Московский%20проспект%201А" target="_blank" rel="noopener">Построить маршрут</a>
+      </div>
+      <div class="hdr-meta">
+        <span>📍 Адрес: <span class="hl">Ярославль, Московский просп., 1А</span> · 1 этаж</span>
+        <span>🕘 Режим: <span class="hl">Пн–Сб, 10:00–16:00</span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Ассортимент -->
+  <section class="section" id="katalog">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>Каталог технических средств реабилитации</h2>
+    </div>
+    <p class="sub">Подбираем ТСР для взрослых и детей: помогаем выбрать модель, настроить и научить пользоваться. Полный перечень положенных вам средств есть в ИПРА и в Каталоге ТСР Социального фонда России.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Кресла-коляски</h3>
+        <ul class="cat-list">
+          <li>Комнатные и прогулочные</li>
+          <li>С электроприводом</li>
+          <li>С санитарным оснащением</li>
+          <li>Активные и детские</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Опоры и мобильность</h3>
+        <ul class="cat-list">
+          <li>Трости (опорные, тактильные)</li>
+          <li>Костыли (подмышечные, подлокотные)</li>
+          <li>Ходунки, роллаторы</li>
+          <li>Лестничные подъёмники</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Средства гигиены для взрослых</h3>
+        <ul class="cat-list">
+          <li>Подгузники для взрослых</li>
+          <li>Трусики и прокладки</li>
+          <li>Мужские и женские</li>
+          <li>Различные размеры и впитываемость</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section class="section" id="kontakty">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>Адрес, контакты и оплата</h2>
+    </div>
+    <p class="sub">Три города — Иваново, Рыбинск, Ярославль. Выберите город, чтобы увидеть его контакты, режим работы и маршрут.</p>
+    <div class="cities cities-grey" role="tablist" aria-label="Выберите город">
+      <button class="city-tab2 active" role="tab" data-city2="ivanovo">Иваново</button>
+      <button class="city-tab2" role="tab" data-city2="rybinsk">Рыбинск</button>
+      <button class="city-tab2" role="tab" data-city2="yaroslavl">Ярославль</button>
+    </div>
+
+    <div class="info-block city2-panel active" data-citypanel2="ivanovo">
+      <div class="info-item">
+        <strong>Адрес</strong>
+        Иваново, Фрунзенский район,<br>
+        ул. <b>Варенцовой, 12</b>, каб. 105, 1 этаж.<br>
+        Почтовый индекс 153000.
+      </div>
+      <div class="info-item">
+        <strong>Телефон и мессенджеры</strong>
+        <a class="phone-big" href="tel:+79966972238">+7 (996) 697-22-38</a><br>
+        Доступны <b>MAX</b> (мессенджер VK) и другие мессенджеры по этому номеру.
+      </div>
+      <div class="info-item">
+        <strong>Режим работы</strong>
+        <b>Вторник–суббота: 10:00–16:00</b><br>
+        Воскресенье, понедельник — выходные.
+      </div>
+      <div class="info-item">
+        <strong>Способы оплаты</strong>
+        Наличные, банковская карта,<br>
+        оплата по QR-коду, электронный сертификат.
+      </div>
+    </div>
+
+    <div class="info-block city2-panel" data-citypanel2="rybinsk">
+      <div class="info-item">
+        <strong>Адрес</strong>
+        Ярославская область, <b>Рыбинск</b>,<br>
+        <b>ул. Крестовая, 70</b>.<br>
+        1 этаж.
+      </div>
+      <div class="info-item">
+        <strong>Телефон и мессенджеры</strong>
+        <a class="phone-big" href="tel:+79992339622">+7 (999) 233-96-22</a><br>
+        Доступны <b>MAX</b> (мессенджер VK) и другие мессенджеры по этому номеру.
+      </div>
+      <div class="info-item">
+        <strong>Режим работы</strong>
+        <b>Среда: 10:00–16:00</b><br>
+        В остальные дни — по договорённости.
+      </div>
+      <div class="info-item">
+        <strong>Способы оплаты</strong>
+        Наличные, банковская карта,<br>
+        оплата по QR-коду, электронный сертификат.
+      </div>
+    </div>
+
+    <div class="info-block city2-panel" data-citypanel2="yaroslavl">
+      <div class="info-item">
+        <strong>Адрес</strong>
+        Ярославская область, <b>Ярославль</b>,<br>
+        <b>Московский проспект, 1А</b>.<br>
+        1 этаж.
+      </div>
+      <div class="info-item">
+        <strong>Телефон и мессенджеры</strong>
+        <a class="phone-big" href="tel:+79992339622">+7 (999) 233-96-22</a><br>
+        Доступны <b>MAX</b> (мессенджер VK) и другие мессенджеры по этому номеру.
+      </div>
+      <div class="info-item">
+        <strong>Режим работы</strong>
+        <b>Понедельник–суббота: 10:00–16:00</b><br>
+        Воскресенье — выходной.
+      </div>
+      <div class="info-item">
+        <strong>Способы оплаты</strong>
+        Наличные, банковская карта,<br>
+        оплата по QR-коду, электронный сертификат.
+      </div>
+    </div>
+  </section>
+
+  <!-- Как получить -->
+  <section class="section" id="kak-poluchit">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>Как получить технические средства реабилитации</h2>
+    </div>
+    <p class="sub">Ветераны и люди с инвалидностью имеют право на бесплатное обеспечение ТСР по закону № 181-ФЗ «О социальной защите инвалидов в РФ». Есть два основных способа — по направлению Социального фонда России или по электронному сертификату.</p>
+
+    <div class="ways">
+      <div class="way">
+        <h3>По направлению СФР</h3>
+        <p>Специалист Социального фонда подбирает модель изделия по ИПРА (или по заключению врачебной комиссии для ветеранов), и вы получаете ТСР бесплатно.</p>
+        <ul>
+          <li>Изделие выдаётся «в натуре»</li>
+          <li>Модель определяет СФР</li>
+          <li>Возможен ремонт и замена средства</li>
+        </ul>
+      </div>
+      <div class="way">
+        <h3>По электронному сертификату</h3>
+        <p>СФР зачисляет на вашу карту «Мир» сумму на приобретение ТСР. Вы покупаете нужное изделие в нашем магазине — можно дополнительно оплатить разницу.</p>
+        <ul>
+          <li>Можно участвовать в момент покупки</li>
+          <li>Свой выбор модели и доплата разницы</li>
+          <li>Оформление — онлайн, в МФЦ или в отделении СФР</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="howto" style="margin-top:28px">
+      <strong class="h-title">Пошагово, как оформить и купить ТСР</strong>
+      <ol>
+        <li><b>Оформите ИПРА</b> — индивидуальную программу реабилитации и абилитации в бюро медико-социальной экспертизы (МСЭ). В ней указано, какие ТСР вам положены.</li>
+        <li><b>Подайте заявление на обеспечение ТСР</b> в Социальный фонд России — через Госуслуги, личный кабинет СФР, МФЦ, отделение СФР по месту жительства или по почте.</li>
+        <li><b>Выберите способ получения</b> — натуральная выдача или электронный сертификат (привязан к карте «Мир»). По каждому виду ТСР оформляется отдельный сертификат.</li>
+        <li><b>Найдите изделие в Каталоге ТСР</b> на сайте СФР и уточните максимальную цену, которую можно оплатить сертификатом.</li>
+        <li><b>Приходите к нам с ИПРА и сертификатом</b> — подберём нужную модель, поможем с примеркой, настройкой и оплатой по сертификату.</li>
+      </ol>
+      <div class="note" style="margin-top:16px">Уточняйте у консультанта актуальный ассортимент и условия работы с электронными сертификатами — данные Социального фонда и перечень ТСР регулярно обновляются.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap" style="gap:26px">
+    <div>
+      <div class="f-brand">Магазин ТСР для инвалидов</div>
+      <div style="margin-top:4px;opacity:.85">Иваново · Рыбинск · Ярославль</div>
+    </div>
+    <div>
+      <div style="margin-bottom:8px"><a href="tel:+79966972238">+7 (996) 697-22-38</a> (Иваново)</div>
+      <a href="https://yandex.ru/maps/?text=Иваново%2C%20улица%20Варенцовой%2012" target="_blank" rel="noopener">Иваново, ул. Варенцовой, 12, каб. 105</a><br>
+      <span style="opacity:.85">Вт–Сб: 10:00–16:00</span>
+    </div>
+    <div>
+      <div style="margin-bottom:8px"><a href="tel:+79992339622">+7 (999) 233-96-22</a> (Рыбинск)</div>
+      <a href="https://yandex.ru/maps/?text=Рыбинск%2C%20Крестовая%20улица%2070" target="_blank" rel="noopener">Рыбинск, ул. Крестовая, 70, 1 этаж</a><br>
+      <span style="opacity:.85">Среда: 10:00–16:00</span>
+    </div>
+    <div>
+      <div style="margin-bottom:8px"><a href="tel:+79992339622">+7 (999) 233-96-22</a> (Ярославль)</div>
+      <a href="https://yandex.ru/maps/?text=Ярославль%2C%20Московский%20проспект%201А" target="_blank" rel="noopener">Ярославль, Московский просп., 1А, 1 этаж</a><br>
+      <span style="opacity:.85">Пн–Сб: 10:00–16:00</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    function bind(tabSel, panelSel, cityAttr, panelAttr){
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(tabSel));
+      tabs.forEach(function(tab){
+        tab.addEventListener('click', function(){
+          var city = tab.getAttribute(cityAttr);
+          var panels = Array.prototype.slice.call(document.querySelectorAll(panelSel));
+          tabs.forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+          panels.forEach(function(p){ p.classList.remove('active'); });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected','true');
+          var active = Array.prototype.slice.call(document.querySelectorAll(panelSel+'['+panelAttr+'="'+city+'"]'));
+          active.forEach(function(p){ p.classList.add('active'); });
+        });
+      });
+    }
+    bind('.city-tab','.city-panel','data-city','data-citypanel');
+    bind('.city-tab2','.info-block.city2-panel','data-city2','data-citypanel2');
+  })();
+</script>
+
+</body>
+</html>
